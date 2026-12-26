@@ -1,8 +1,7 @@
 // All the words on the site. French and English carry the same facts, in the same order.
 export const site = {
   url: 'https://kouki-abderrahmen.tech/',
-  name: 'Abderrahman Kouki',
-  alternateName: 'Abderrahmen Kouki',
+  name: 'Abderrahmen Kouki',
   email: 'abderrahmen.kouki.software@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abderrahman-kouki-101648335/',
   github: 'https://github.com/r-kouki',
@@ -25,7 +24,7 @@ const certificates = [
 
 export const copy = {
   fr: {
-    title: 'Abderrahman Kouki, ingénieur IA et MLOps',
+    title: 'Abderrahmen Kouki, ingénieur IA et MLOps',
     description: 'Ingénieur IA et MLOps, Bac+5 en data science. Pipelines de données traçables, applications LLM et logiciels métier. Projets, code et CV.',
     skip: 'Aller au contenu',
     navLabel: 'Navigation principale',
@@ -34,7 +33,7 @@ export const copy = {
     cv: 'CV en PDF',
     lede: 'Ingénieur IA et MLOps. Je construis des pipelines de données traçables, des applications LLM et les logiciels métier qui vont avec.',
     write: 'M’écrire',
-    portraitAlt: 'Portrait d’Abderrahman Kouki, bras croisés, chemise bleue et lunettes rondes',
+    portraitAlt: 'Portrait d’Abderrahmen Kouki, bras croisés, chemise bleue et lunettes rondes',
     facts: [
       ['Postes recherchés', 'Ingénieur IA, MLOps, AI solutions ou full-stack'],
       ['Lieu', 'Tunisie, prêt à m’installer en Europe'],
@@ -70,7 +69,7 @@ export const copy = {
       chartNote: 'Base 100 avant l’automatisation.',
     },
     ks: {
-      who: 'Kouki Software', role: 'Fondateur et développeur principal, Tunisie', when: '2020 à 2026',
+      who: 'Kouki Software', role: 'Fondateur et développeur principal, Tunisie', when: 'Depuis 2020',
       title: 'Du premier contact client au support',
       text: 'J’ai fondé Kouki Software pour créer des logiciels sur mesure de comptabilité, de conformité fiscale et des ERP pour des entreprises locales. Je recueille le besoin, je développe, je déploie, puis j’assure le support. Ce contact direct avec les clients est ce que j’apporte en plus de la technique.',
       tools: 'WinDev, Python, SQL, XML, LangChain',
@@ -106,10 +105,10 @@ export const copy = {
     pathTitle: 'Parcours',
     jobsTitle: 'Expérience',
     jobs: [
+      ['Depuis 2020', 'Fondateur et développeur principal', 'Kouki Software, Tunisie'],
       ['Février à juin 2026', 'Stagiaire MLOps', 'Anavid, à distance avec Paris'],
       ['Juillet et août 2025', 'Stagiaire développeur Python', 'DS Informatique, à distance'],
       ['Juillet 2023', 'Stagiaire comptabilité et informatique', 'Bureau Moncef Zayani, Tunisie'],
-      ['2020 à 2026', 'Fondateur et développeur principal', 'Kouki Software, Tunisie'],
     ],
     schoolsTitle: 'Formation',
     schools: [
@@ -124,10 +123,10 @@ export const copy = {
     also: 'Lauréat du Twise Night Challenge, membre de la branche IEEE de mon école et bénévole à l’association ARIM.',
     endTitle: 'Un poste en IA ou en MLOps ? Parlons-en.',
     top: 'Haut de page',
-    ogAlt: 'Abderrahman Kouki, ingénieur IA et MLOps',
+    ogAlt: 'Abderrahmen Kouki, ingénieur IA et MLOps',
   },
   en: {
-    title: 'Abderrahman Kouki, AI and MLOps engineer',
+    title: 'Abderrahmen Kouki, AI and MLOps engineer',
     description: 'AI and MLOps engineer with a master’s-level degree in data science. Traceable data pipelines, LLM applications and business software. Projects, code and CV.',
     skip: 'Skip to content',
     navLabel: 'Main navigation',
@@ -136,7 +135,7 @@ export const copy = {
     cv: 'CV as PDF',
     lede: 'AI and MLOps engineer. I build traceable data pipelines, LLM applications and the business software around them.',
     write: 'Email me',
-    portraitAlt: 'Portrait of Abderrahman Kouki, arms crossed, wearing a blue shirt and round glasses',
+    portraitAlt: 'Portrait of Abderrahmen Kouki, arms crossed, wearing a blue shirt and round glasses',
     facts: [
       ['Looking for', 'AI engineer, MLOps, AI solutions or full-stack roles'],
       ['Location', 'Tunisia, ready to relocate to Europe'],
@@ -172,7 +171,7 @@ export const copy = {
       chartNote: 'Workload before automation = 100.',
     },
     ks: {
-      who: 'Kouki Software', role: 'Founder and lead developer, Tunisia', when: '2020 to 2026',
+      who: 'Kouki Software', role: 'Founder and lead developer, Tunisia', when: 'Since 2020',
       title: 'From the first client meeting to support',
       text: 'I founded Kouki Software to build custom accounting, tax compliance and ERP software for local businesses. I gather the requirements, build, deploy, then provide the support. That direct contact with clients is what I bring on top of the engineering.',
       tools: 'WinDev, Python, SQL, XML, LangChain',
@@ -208,10 +207,10 @@ export const copy = {
     pathTitle: 'Background',
     jobsTitle: 'Experience',
     jobs: [
+      ['Since 2020', 'Founder and lead developer', 'Kouki Software, Tunisia'],
       ['February to June 2026', 'MLOps intern', 'Anavid, remote with Paris'],
       ['July and August 2025', 'Python developer intern', 'DS Informatique, remote'],
       ['July 2023', 'Accounting and IT intern', 'Bureau Moncef Zayani, Tunisia'],
-      ['2020 to 2026', 'Founder and lead developer', 'Kouki Software, Tunisia'],
     ],
     schoolsTitle: 'Education',
     schools: [
@@ -226,6 +225,6 @@ export const copy = {
     also: 'Winner of the Twise Night Challenge, member of my school’s IEEE branch and volunteer with the ARIM association.',
     endTitle: 'Hiring for AI or MLOps? Let’s talk.',
     top: 'Back to top',
-    ogAlt: 'Abderrahman Kouki, AI and MLOps engineer',
+    ogAlt: 'Abderrahmen Kouki, AI and MLOps engineer',
   },
 };

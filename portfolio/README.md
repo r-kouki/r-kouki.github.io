@@ -1,4 +1,4 @@
-# Abderrahman Kouki, portfolio
+# Abderrahmen Kouki, portfolio
 
 Static portfolio in French (`/`) and English (`/en/`). No dependencies, no tracking, nothing loaded from other sites.
 

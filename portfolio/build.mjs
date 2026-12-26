@@ -57,7 +57,6 @@ function structuredData(lang, t) {
     mainEntity: {
       '@type': 'Person',
       name: site.name,
-      alternateName: site.alternateName,
       jobTitle: lang === 'fr' ? 'Ingénieur IA et MLOps' : 'AI and MLOps engineer',
       description: t.description,
       url: site.url,
