@@ -128,6 +128,7 @@ function page(lang) {
 <article class="job flip" id="ds-informatique"><div class="job-text">${jobHead(t.ds)}${tools(t, t.ds.tools)}</div>
 <figure class="bars" id="bars"><h4>${t.ds.chartTitle}</h4><dl><div><dt>${t.ds.before}</dt><dd><i></i><b>100</b></dd></div><div class="after"><dt>${t.ds.after}</dt><dd><i></i><b>15</b></dd></div></dl><figcaption>${t.ds.chartNote}</figcaption></figure></article>
 <article class="job solo" id="kouki-software"><div class="job-text"><div>${jobTitle(t.ks)}</div><div><p>${t.ks.text}</p>${tools(t, t.ks.tools)}</div></div></article>
+<div class="building" id="kouki-software-projects"><h3>${t.building.title}</h3><ul>${t.building.items.map((b) => `<li><div><h4>${b.name}</h4><p class="status">${b.status}</p></div><div><p>${b.text}</p>${b.tools ? tools(t, b.tools) : ''}</div></li>`).join('')}</ul></div>
 </section>
 
 <section class="code" id="code"><div class="wrap"><h2>${t.codeTitle}</h2>

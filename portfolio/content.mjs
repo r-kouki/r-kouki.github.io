@@ -75,6 +75,15 @@ export const copy = {
       text: 'J’ai fondé Kouki Software pour créer des logiciels sur mesure de comptabilité, de conformité fiscale et des ERP pour des entreprises locales. Je recueille le besoin, je développe, je déploie, puis j’assure le support. Ce contact direct avec les clients est ce que j’apporte en plus de la technique.',
       tools: 'WinDev, Python, SQL, XML, LangChain',
     },
+    building: {
+      title: 'Les logiciels de Kouki Software',
+      items: [
+        { name: 'Facturation électronique El Fatoura', status: 'En cours', text: 'Des factures conformes au système tunisien : signature XML XAdES-BES, clé USB de certification PKCS#11 et envoi par DigiGo.', tools: 'WinDev, WLangage, XML' },
+        { name: 'DS Commercial', status: 'En développement', text: 'Un logiciel de vente et de stock pour tout type de commerce, du devis à la facture, avec les règles fiscales tunisiennes.', tools: 'FastAPI, PostgreSQL, React, Electron' },
+        { name: 'DSCOMPTA', status: 'Commercialisé', text: 'La comptabilité tunisienne : saisie des écritures, balance, grand livre et liasse fiscale au format XML, avec les pièces numérisées rattachées aux écritures.', tools: 'WinDev, HFSQL' },
+        { name: 'DSPAYE', status: 'Commercialisé', text: 'La paie tunisienne : bulletins, conventions collectives, déclarations CNSS, import des pointeuses et virements bancaires.' },
+      ],
+    },
     codeTitle: 'Du code que vous pouvez lire',
     see: (name) => `Voir le code de ${name}`,
     seeShort: 'Voir le code',
@@ -167,6 +176,15 @@ export const copy = {
       title: 'From the first client meeting to support',
       text: 'I founded Kouki Software to build custom accounting, tax compliance and ERP software for local businesses. I gather the requirements, build, deploy, then provide the support. That direct contact with clients is what I bring on top of the engineering.',
       tools: 'WinDev, Python, SQL, XML, LangChain',
+    },
+    building: {
+      title: 'Kouki Software’s products',
+      items: [
+        { name: 'El Fatoura e-invoicing', status: 'In progress', text: 'Invoices that comply with Tunisia’s system: XAdES-BES XML signatures, a PKCS#11 certificate USB key and submission through DigiGo.', tools: 'WinDev, WLangage, XML' },
+        { name: 'DS Commercial', status: 'In development', text: 'Sales and stock software for any kind of shop, from quote to invoice, with Tunisian tax rules built in.', tools: 'FastAPI, PostgreSQL, React, Electron' },
+        { name: 'DSCOMPTA', status: 'On the market', text: 'Tunisian accounting: journal entries, trial balance, general ledger and XML tax filings, with scanned documents attached to each entry.', tools: 'WinDev, HFSQL' },
+        { name: 'DSPAYE', status: 'On the market', text: 'Tunisian payroll: payslips, collective agreements, social security (CNSS) declarations, time-clock import and bank transfers.' },
+      ],
     },
     codeTitle: 'Code you can read',
     see: (name) => `See the code for ${name}`,

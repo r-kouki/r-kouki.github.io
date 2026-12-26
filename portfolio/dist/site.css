@@ -63,6 +63,15 @@ section{padding-block:clamp(64px,9vw,128px)}
 .solo .tools{color:#fff}
 .solo .tools span{color:#fff}
 
+.building{margin-top:clamp(48px,6vw,80px)}
+.building h3{max-width:22em}
+.building li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px clamp(40px,6vw,96px);padding-block:28px;border-top:1.5px solid var(--mid)}
+.building ul{margin-top:32px}
+.building h4{font-size:1.35rem}
+.building .status{color:var(--blue);font-weight:600;margin-top:4px}
+.building .tools{margin-top:10px}
+.building li>div>p{max-width:40em}
+
 .lineage,.bars{background:var(--pale);padding:clamp(20px,3vw,40px)}
 figcaption{color:var(--soft);font-size:.94rem;margin-top:12px}
 .lineage .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -126,7 +135,7 @@ footer h2{margin-bottom:28px;max-width:16em}
 .hero-text{padding-block:32px 0}
 h1{font-size:min(16.2vw,7rem)}
 .portrait{height:auto;width:270px;margin:28px auto 0;aspect-ratio:572/640;object-fit:cover;object-position:top}
-.job,.path,.projects{grid-template-columns:minmax(0,1fr)}
+.job,.path,.projects,.building li{grid-template-columns:minmax(0,1fr)}
 .flip>.job-text{order:0}
 .solo .job-text{display:block;margin-inline:-20px;padding:44px 20px}
 .solo p:not([class]){margin-top:16px;font-size:1.0625rem}
