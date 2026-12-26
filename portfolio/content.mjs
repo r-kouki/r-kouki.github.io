@@ -80,8 +80,8 @@ export const copy = {
       items: [
         { name: 'Facturation électronique El Fatoura', status: 'En cours', text: 'Des factures conformes au système tunisien : signature XML XAdES-BES, clé USB de certification PKCS#11 et envoi par DigiGo.', tools: 'WinDev, WLangage, XML' },
         { name: 'DS Commercial', status: 'En développement', text: 'Un logiciel de vente et de stock pour tout type de commerce, du devis à la facture, avec les règles fiscales tunisiennes.', tools: 'FastAPI, PostgreSQL, React, Electron' },
-        { name: 'DSCOMPTA', status: 'Commercialisé', text: 'La comptabilité tunisienne : saisie des écritures, balance, grand livre et liasse fiscale au format XML, avec les pièces numérisées rattachées aux écritures.', tools: 'WinDev, HFSQL' },
-        { name: 'DSPAYE', status: 'Commercialisé', text: 'La paie tunisienne : bulletins, conventions collectives, déclarations CNSS, import des pointeuses et virements bancaires.' },
+        { name: 'DSCOMPTA', status: 'Commercialisé', text: 'La comptabilité tunisienne : saisie des écritures, balance, grand livre et liasse fiscale au format XML, avec les pièces numérisées rattachées aux écritures. Je modernise ce logiciel et j’en assure la maintenance.', tools: 'WinDev, HFSQL' },
+        { name: 'DSPAYE', status: 'Commercialisé', text: 'La paie tunisienne : bulletins, conventions collectives, déclarations CNSS, import des pointeuses et virements bancaires. Je modernise ce logiciel et j’en assure la maintenance.' },
       ],
     },
     codeTitle: 'Du code que vous pouvez lire',
@@ -182,8 +182,8 @@ export const copy = {
       items: [
         { name: 'El Fatoura e-invoicing', status: 'In progress', text: 'Invoices that comply with Tunisia’s system: XAdES-BES XML signatures, a PKCS#11 certificate USB key and submission through DigiGo.', tools: 'WinDev, WLangage, XML' },
         { name: 'DS Commercial', status: 'In development', text: 'Sales and stock software for any kind of shop, from quote to invoice, with Tunisian tax rules built in.', tools: 'FastAPI, PostgreSQL, React, Electron' },
-        { name: 'DSCOMPTA', status: 'On the market', text: 'Tunisian accounting: journal entries, trial balance, general ledger and XML tax filings, with scanned documents attached to each entry.', tools: 'WinDev, HFSQL' },
-        { name: 'DSPAYE', status: 'On the market', text: 'Tunisian payroll: payslips, collective agreements, social security (CNSS) declarations, time-clock import and bank transfers.' },
+        { name: 'DSCOMPTA', status: 'On the market', text: 'Tunisian accounting: journal entries, trial balance, general ledger and XML tax filings, with scanned documents attached to each entry. I modernise and maintain this software.', tools: 'WinDev, HFSQL' },
+        { name: 'DSPAYE', status: 'On the market', text: 'Tunisian payroll: payslips, collective agreements, social security (CNSS) declarations, time-clock import and bank transfers. I modernise and maintain this software.' },
       ],
     },
     codeTitle: 'Code you can read',
