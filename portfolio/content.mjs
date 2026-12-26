@@ -104,7 +104,7 @@ export const copy = {
     ],
     schoolsTitle: 'Formation',
     schools: [
-      ['2023 à 2026', 'Diplôme d’ingénieur en génie informatique', 'École Polytechnique de Sousse, spécialité data science et IA'],
+      ['2023 à 2026', 'Diplôme d’ingénieur en génie informatique', 'École Polytechnique de Sousse, spécialité data science et IA', 'Avec des projets de traitement de données sur Spark et Hadoop.'],
       ['2021 à 2023', 'Licence en mathématiques appliquées', 'Université Paris Dauphine – PSL, campus de Tunis'],
       ['2018 à 2021', 'Classes préparatoires maths-physique', 'IPEIT Tunis'],
     ],
@@ -197,7 +197,7 @@ export const copy = {
     ],
     schoolsTitle: 'Education',
     schools: [
-      ['2023 to 2026', 'Engineering degree in software engineering', 'École Polytechnique de Sousse, data science and AI'],
+      ['2023 to 2026', 'Engineering degree in software engineering', 'École Polytechnique de Sousse, data science and AI', 'Including data processing projects with Spark and Hadoop.'],
       ['2021 to 2023', 'Bachelor in applied mathematics', 'Université Paris Dauphine – PSL, Tunis campus'],
       ['2018 to 2021', 'Maths and physics preparatory classes', 'IPEIT Tunis'],
     ],

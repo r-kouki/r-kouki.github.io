@@ -46,7 +46,7 @@ function lineage(t) {
 const jobTitle = (c) => `<p class="who"><strong>${c.who}</strong> <span>${c.role}</span> <span>${c.when}</span></p><h3>${c.title}</h3>`;
 const jobHead = (c) => `${jobTitle(c)}<p>${c.text}</p>`;
 const tools = (t, list) => `<p class="tools"><span>${t.toolsLabel}</span> ${list}</p>`;
-const timeline = (rows) => `<ol>${rows.map(([when, what, where]) => `<li><span class="when">${when}</span><strong>${what}</strong><span>${where}</span></li>`).join('')}</ol>`;
+const timeline = (rows) => `<ol>${rows.map(([when, what, where, note]) => `<li><span class="when">${when}</span><strong>${what}</strong><span>${where}</span>${note ? `<span>${note}</span>` : ''}</li>`).join('')}</ol>`;
 
 function structuredData(lang, t) {
   return JSON.stringify({
