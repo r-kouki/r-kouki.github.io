@@ -1,13 +1,18 @@
-# Abderrahman Kouki — recruiter portfolio
+# Abderrahman Kouki, portfolio
 
-Bilingual static portfolio with French at `/` and English at `/en/`.
+Static portfolio in French (`/`) and English (`/en/`). No dependencies, no tracking, nothing loaded from other sites.
 
 ## Edit and build
 
-Edit the content and template in `build.mjs`, then run `node build.mjs` from this directory. The stylesheet is `dist/recruiter.css`; the small disclosure enhancement is `dist/site.js`. No dependencies or API keys are required. Native project and FAQ disclosures also work without JavaScript.
+- `content.mjs`: every word on the site, in both languages. Keep the two in step.
+- `build.mjs`: the page template. Run `node build.mjs` to regenerate `dist/`.
+- `dist/site.css` and `dist/site.js`: styles and the small script for the lineage example, the payroll bar and the debate recording. The page also reads without JavaScript.
+- `dist/assets/`: portrait, link-preview images, the Archivo font (SIL Open Font License) and a recording from the public `debate-simulator-nomotron` repository.
 
-The French CV is `dist/abderrahman-kouki-cv.pdf`; the supplied English CV is `dist/abderrahman-kouki-cv-en.pdf`. Experience copy is grounded in the supplied CVs. The recruiter brief contains editorial answers, not generated AI responses.
+Project descriptions match what the linked repositories contain. Check the code before adding a claim.
+
+The CVs are `dist/abderrahman-kouki-cv.pdf` (French) and `dist/abderrahman-kouki-cv-en.pdf` (English).
 
 ## Hosting
 
-The Sites preview uses `.openai/hosting.json`. The GitHub repository deploys `portfolio/dist` through its GitHub Pages workflow to `kouki-abderrahmen.tech`. The previous compiled site remains in the GitHub repository history and original files for reference; it is not the workflow's published directory.
+A push to `main` that touches `portfolio/` publishes `portfolio/dist` to `kouki-abderrahmen.tech` through the GitHub Pages workflow. The older compiled site at the repository root is not published.

@@ -1,52 +1,158 @@
 import fs from 'node:fs';
-const copy = {
- en: {
-  title:'Abderrahman Kouki — AI & Software Engineer', description:'Applied AI, reproducible ML systems, and business software. Explore Abderrahman Kouki’s selected work and experience.',
-  nav:['Work','Experience','About','Contact'], skip:'Skip to content',cv:'CV',brief:'Recruiter brief',role:'AI & software engineering',place:'Based in Tunis · French & English C1',
-  heading:'From complex data<br>to <em>useful products.</em>',intro:'I’m Abderrahman Kouki. I build AI systems, reproducible data workflows, and software that solves everyday business problems.',cta:'Explore my work',contact:'Let’s talk',caption:'Applied AI. Practical engineering.',roles:'Interested in AI Solutions, Applied AI, MLOps and full-stack roles.',
-  proof:[['85%','less payroll processing workload','Timeclock automation · DS Informatique'],['End to end','from requirements to support','Client delivery · Kouki Software'],['Reproducible','data, training selections & deployments','MLOps platform · Anavid']],
-  workTag:'01 / Selected work',workTitle:'The work behind<br><em>the skill set.</em>',workIntro:'Professional experience first. A closer look at what I contributed, the systems I built, and the tools I used.',read:'Read project details',context:'The context',contribution:'My contribution',outcome:'What this demonstrates',
-  cases:[
-   {id:'anavid',kind:'MLOps / Internship',name:'Anavid',date:'Feb — Jun 2026',title:'A traceable path from raw data to training datasets.',summary:'An MLOps platform for visual and action-detection data, connecting KPI dashboards, dataset versioning, and reproducible training selections.',challenge:'Work with visual and action-detection datasets while keeping track of the data selected for training.',items:['Built KPI dashboards and data traceability workflows.','Automated S3 manifests, dataset versioning, and reproducible training selections.','Automated deployment workflows with GitHub Actions and Docker/GHCR.'],result:'A practical foundation in data lineage, reproducibility, and the software around machine learning.',stack:['Python','Streamlit','DVC','OVH S3','Docker','GitHub Actions','Parquet'],steps:['Visual / action data','Versioned datasets','Training selections'],visual:'Reproducibility across the data lifecycle'},
-   {id:'ds-informatique',kind:'Automation & RAG / Internship',name:'DS Informatique',date:'Jul — Aug 2025',title:'Less manual processing. More usable business information.',summary:'Factory timeclock integration reduced payroll processing workload by 85%. A separate RAG system summarized internal documents and business reports.',challenge:'Reduce manual work around factory timekeeping and help teams use information in internal reports.',items:['Automated the integration of factory timeclock data.','Connected business workflows using Python, SQL, and n8n.','Built a RAG system with Qdrant for report and document summaries.'],result:'Experience turning a specific operational problem into automation and an AI-assisted information workflow.',stack:['Python','SQL','n8n','Qdrant','RAG'],steps:['Timeclock records','Automated integration','Payroll workflow'],visual:'85% less payroll processing workload'},
-   {id:'kouki-software',kind:'Business software / Founder',name:'Kouki Software',date:'2020 — 2026',title:'Software built around the way a business actually works.',summary:'Custom accounting, tax compliance, and ERP solutions for local businesses, with responsibility for the full client lifecycle.',challenge:'Understand the requirements of local businesses and turn them into tailored management software.',items:['Founded and led a software company delivering accounting, tax compliance, and ERP solutions.','Gathered requirements directly with clients.','Owned implementation, deployment, and ongoing support.'],result:'Client-facing delivery experience: translating a business need into software and staying responsible after launch.',stack:['Python','WinDev','SQL','XML','LangChain'],steps:['Client requirements','Custom software','Deployment & support'],visual:'Ownership throughout the client lifecycle'}
-  ],
-  labTag:'Additional projects',labTitle:'A space to build<br><em>and explore.</em>',projects:[['Multi-agent debate','LangGraph · CrewAI · Ollama','AI-versus-AI and human-versus-AI debate modes, expert personas, and real-time text-to-speech.'],['Gym management SaaS','React · Supabase','Booking automation, row-level security, and real-time updates in a full-stack management application.'],['MLOps automation','ZenML · MLflow · DVC · Kubernetes','Pipeline orchestration, data versioning, experiment tracking, and deployment through CI/CD.'],['Diabetes risk tool','Spark · Hadoop · XGBoost · Streamlit','Distributed preparation of CDC BRFSS data and a deployed prediction interface. An academic ML project.']],github:'Explore my GitHub',
-  expTag:'02 / Experience',expTitle:'Technical depth.<br><em>Business context.</em>',experience:[['Feb — Jun 2026','MLOps intern','Anavid · Paris / Remote','Data traceability, reproducible datasets, dashboards, and automated deployments.'],['Jul — Aug 2025','Python developer intern','DS Informatique · Remote','Factory timeclock integration and retrieval-augmented document summaries.'],['Jul 2023','Accounting & IT intern','Bureau Moncef Zayani · Tunisia','Compliance reports and database connectivity for financial tools.'],['2020 — 2026','Founder & lead developer','Kouki Software · Tunisia','Custom business software from discovery to deployment and support.']],
-  aboutTag:'03 / Background',aboutTitle:'Mathematical foundations.<br><em>A builder’s mindset.</em>',aboutText:'My background combines applied mathematics with software engineering, Data Science, and AI. I enjoy the full path from understanding a problem to building something people can use.',education:'Education',schools:[['2023 — 2026','École Polytechnique de Sousse','Software engineering · Data Science & AI specialization'],['2021 — 2023','Université Paris Dauphine — PSL','Bachelor in applied mathematics for computing & decision sciences'],['2018 — 2021','IPEIT Tunis','Mathematics & physics preparatory classes']],certs:'Selected certifications',certList:'Microsoft Azure AI-900 · NVIDIA Deep Learning, NLP & Diffusion · PMI Management Ready · Cisco CCNA',languages:'Languages',langList:'Arabic — native · English — C1 · French — C1 · German — basic',
-  faqTag:'04 / Recruiter brief',faqTitle:'A few useful answers.<br><em>Before we meet.</em>',faqIntro:'A quick overview grounded in my experience and projects.',faqs:[['Which roles are you interested in?','AI Solutions Engineer, Applied AI Engineer, MLOps, and full-stack roles where I can connect technical implementation with business needs.','#work','See relevant work'],['What is your experience with clients?','At Kouki Software, I handled requirements gathering, implementation, deployment, and support for local businesses. That experience informs how I approach solution engineering.','#kouki-software','Client delivery'],['Where have you worked with RAG and agents?','I built a RAG system for business reports at DS Informatique, and explored multi-agent interactions in a debate game using LangGraph, CrewAI, and Ollama.','#ds-informatique','RAG experience'],['What is your MLOps experience?','My Anavid internship focused on dataset traceability, reproducible training selections, and automated workflows. My MLOps automation project used ZenML, MLflow, DVC, and Kubernetes.','#anavid','MLOps experience']],
-  endTag:'Let’s connect',endTitle:'Have a problem<br><em>worth solving?</em>',endText:'I’d love to hear about your team, the product you’re building, and where I could contribute.',email:'Email me',download:'Download CV',footer:'AI, data & software — built with purpose.',pdf:'English CV',otherPdf:'French CV',
- },
- fr: {
-  title:'Abderrahman Kouki — Ingénierie IA & logiciel',description:'IA appliquée, systèmes MLOps reproductibles et logiciels métier. Découvrez les réalisations et le parcours d’Abderrahman Kouki.',
-  nav:['Réalisations','Expérience','Parcours','Contact'],skip:'Aller au contenu',cv:'CV',brief:'En bref',role:'Ingénierie IA & logiciel',place:'Basé à Tunis · Français & anglais C1',heading:'Des données complexes<br>aux <em>produits utiles.</em>',intro:'Je suis Abderrahman Kouki. Je développe des systèmes IA, des workflows de données reproductibles et des logiciels qui répondent à des besoins métier concrets.',cta:'Explorer mes réalisations',contact:'Échangeons',caption:'IA appliquée. Ingénierie concrète.',roles:'Je recherche des opportunités en AI Solutions, IA appliquée, MLOps et développement full-stack.',
-  proof:[['85 %','de charge de traitement de paie en moins','Automatisation du pointage · DS Informatique'],['De bout en bout','du besoin au support client','Livraison de logiciels · Kouki Software'],['Reproductible','données, sélections et déploiements','Plateforme MLOps · Anavid']],
-  workTag:'01 / Réalisations',workTitle:'Les réalisations derrière<br><em>les compétences.</em>',workIntro:'Mes expériences en entreprise, ma contribution et les outils utilisés pour transformer un besoin en solution.',read:'Voir les détails du projet',context:'Le contexte',contribution:'Ma contribution',outcome:'Ce que cette expérience démontre',
-  cases:[
-   {id:'anavid',kind:'MLOps / Stage de fin d’études',name:'Anavid',date:'Fév. — juin 2026',title:'Des données brutes aux jeux d’entraînement traçables.',summary:'Une plateforme MLOps pour des données de détection visuelle et d’actions : tableaux de bord KPI, versionnement et sélection reproductible des données d’entraînement.',challenge:'Travailler sur des jeux de données de détection visuelle et d’actions tout en assurant la traçabilité des sélections d’entraînement.',items:['Conception de tableaux de bord KPI et de workflows de traçabilité.','Automatisation des manifestes S3, du versionnement et des sélections reproductibles.','Automatisation des déploiements avec GitHub Actions et Docker/GHCR.'],result:'Une expérience concrète de la traçabilité, de la reproductibilité et de l’ingénierie autour du machine learning.',stack:['Python','Streamlit','DVC','OVH S3','Docker','GitHub Actions','Parquet'],steps:['Données visuelles / actions','Jeux de données versionnés','Sélections d’entraînement'],visual:'La reproductibilité dans le cycle de vie des données'},
-   {id:'ds-informatique',kind:'Automatisation & RAG / Stage',name:'DS Informatique',date:'Juil. — août 2025',title:'Réduire les traitements manuels. Mieux exploiter l’information.',summary:'L’intégration automatisée du pointage en usine a réduit de 85 % la charge de traitement de la paie. Un système RAG distinct synthétisait rapports et documents internes.',challenge:'Réduire le travail manuel lié au pointage et faciliter l’exploitation de l’information contenue dans les rapports internes.',items:['Automatisation de l’intégration des données de pointage en usine.','Connexion des workflows métier avec Python, SQL et n8n.','Développement d’un système RAG avec Qdrant pour synthétiser rapports et documents.'],result:'Une expérience de transformation d’un besoin opérationnel précis en automatisation et en workflow d’information assisté par IA.',stack:['Python','SQL','n8n','Qdrant','RAG'],steps:['Données de pointage','Intégration automatisée','Traitement de la paie'],visual:'85 % de charge de traitement de paie en moins'},
-   {id:'kouki-software',kind:'Logiciels métier / Fondateur',name:'Kouki Software',date:'2020 — 2026',title:'Des logiciels adaptés au fonctionnement réel des entreprises.',summary:'Des solutions sur mesure de comptabilité, conformité fiscale et gestion intégrée pour des entreprises locales, avec une responsabilité sur tout le cycle client.',challenge:'Comprendre les besoins des entreprises locales et les traduire en logiciels de gestion adaptés.',items:['Création et direction d’une entreprise de logiciels de comptabilité, conformité fiscale et ERP.','Recueil des besoins directement auprès des clients.','Prise en charge du développement, du déploiement et du support.'],result:'Une expérience de livraison au contact des clients, du besoin initial jusqu’au suivi après la mise en service.',stack:['Python','WinDev','SQL','XML','LangChain'],steps:['Besoins clients','Logiciel sur mesure','Déploiement & support'],visual:'Une responsabilité sur l’ensemble du cycle client'}
-  ],
-  labTag:'Autres projets',labTitle:'Construire.<br><em>Expérimenter.</em>',projects:[['Débat multi-agents','LangGraph · CrewAI · Ollama','Modes IA contre IA et humain contre IA, profils d’experts et synthèse vocale en temps réel.'],['SaaS de gestion de salle de sport','React · Supabase','Automatisation des réservations, sécurité RLS et mises à jour en temps réel dans une application full-stack.'],['Automatisation MLOps','ZenML · MLflow · DVC · Kubernetes','Orchestration de pipelines, versionnement des données, suivi des expériences et déploiement via CI/CD.'],['Outil de risque de diabète','Spark · Hadoop · XGBoost · Streamlit','Préparation distribuée des données CDC BRFSS et déploiement d’une interface de prédiction. Projet académique de ML.']],github:'Explorer mon GitHub',
-  expTag:'02 / Expérience',expTitle:'La technique, avec<br><em>le contexte métier.</em>',experience:[['Fév. — juin 2026','Stagiaire MLOps','Anavid · Paris / À distance','Traçabilité, jeux de données reproductibles, tableaux de bord et déploiements automatisés.'],['Juil. — août 2025','Stagiaire développeur Python','DS Informatique · À distance','Intégration du pointage en usine et synthèse de documents par RAG.'],['Juil. 2023','Stagiaire en comptabilité & informatique','Bureau Moncef Zayani · Tunisie','Rapports de conformité et connectivité aux bases de données d’outils financiers.'],['2020 — 2026','Fondateur & développeur principal','Kouki Software · Tunisie','Logiciels métier sur mesure, de l’analyse des besoins au déploiement et au support.']],
-  aboutTag:'03 / Parcours',aboutTitle:'Des bases mathématiques.<br><em>Le goût de construire.</em>',aboutText:'Mon parcours associe les mathématiques appliquées au génie logiciel, à la Data Science et à l’IA. J’apprécie le chemin complet entre la compréhension d’un problème et la création d’un outil utilisable.',education:'Formation',schools:[['2023 — 2026','École Polytechnique de Sousse','Génie informatique · Spécialité Data Science & IA'],['2021 — 2023','Université Paris Dauphine — PSL','Licence en mathématiques appliquées à l’informatique et à la décision'],['2018 — 2021','IPEIT Tunis','Classes préparatoires mathématiques-physique']],certs:'Certifications sélectionnées',certList:'Microsoft Azure AI-900 · NVIDIA Deep Learning, NLP & Diffusion · PMI Management Ready · Cisco CCNA',languages:'Langues',langList:'Arabe — langue maternelle · Anglais — C1 · Français — C1 · Allemand — notions',
-  faqTag:'04 / En bref',faqTitle:'Quelques réponses utiles.<br><em>Avant d’échanger.</em>',faqIntro:'Un aperçu fondé sur mes expériences et mes projets.',faqs:[['Quels postes recherchez-vous ?','Des postes d’AI Solutions Engineer, d’ingénieur IA appliquée, de MLOps et de développeur full-stack, où je peux relier réalisation technique et besoins métier.','#work','Voir les réalisations'],['Quelle est votre expérience client ?','Chez Kouki Software, j’ai pris en charge le recueil des besoins, le développement, le déploiement et le support pour des entreprises locales. Cette expérience nourrit mon approche des solutions métier.','#kouki-software','Livraison client'],['Où avez-vous utilisé le RAG et les agents ?','J’ai développé un système RAG pour des rapports métier chez DS Informatique et exploré les interactions multi-agents dans un jeu de débat avec LangGraph, CrewAI et Ollama.','#ds-informatique','Expérience RAG'],['Quelle est votre expérience MLOps ?','Mon stage chez Anavid portait sur la traçabilité, les sélections reproductibles et les workflows automatisés. Mon projet d’automatisation MLOps utilisait ZenML, MLflow, DVC et Kubernetes.','#anavid','Expérience MLOps']],
-  endTag:'Prenons contact',endTitle:'Un problème<br><em>à résoudre ensemble ?</em>',endText:'Parlons de votre équipe, de votre produit et de la contribution que je pourrais y apporter.',email:'M’écrire',download:'Télécharger le CV',footer:'IA, données & logiciels au service des usages.',pdf:'CV en anglais',otherPdf:'CV en français'
- }
-};
-const arrow='<span aria-hidden="true">↗</span>';
-function page(lang){const t=copy[lang],base=lang==='en'?'../':'';return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.title}</title><meta name="description" content="${t.description}"><meta name="theme-color" content="#163c34"><link rel="stylesheet" href="${base}recruiter.css?v=text3"><link rel="alternate" hreflang="${lang==='en'?'fr':'en'}" href="${lang==='en'?'../index.html':'en/index.html'}"><link rel="icon" href="${base}favicon.svg" type="image/svg+xml"><script defer src="${base}site.js?v=text3"></script></head><body><a class="skip" href="#main">${t.skip}</a>
-<header><div class="wrap nav"><a class="brand" href="#top" aria-label="Abderrahman Kouki"><span class="monogram">ak<span>:</span></span><span class="brand-name">Abderrahman<br><b>Kouki</b></span></a><nav aria-label="${lang==='en'?'Main navigation':'Navigation principale'}">${['work','experience','about','contact'].map((id,i)=>`<a href="#${id}">${t.nav[i]}</a>`).join('')}</nav><div class="nav-actions"><div class="languages"><a href="${base}index.html" lang="fr" ${lang==='fr'?'aria-current="page"':''}>FR</a><span>/</span><a href="${base}en/index.html" lang="en" ${lang==='en'?'aria-current="page"':''}>EN</a></div><a class="nav-cv" href="${base}${lang==='en'?'abderrahman-kouki-cv-en.pdf':'abderrahman-kouki-cv.pdf'}" download>${t.cv} ${arrow}</a></div></div></header>
-<main id="main"><section class="hero wrap" id="top"><div class="hero-copy"><p class="eyebrow"><span class="tiny-cross">+</span> ${t.role}</p><h1>${t.heading}</h1><p class="intro">${t.intro}</p><div class="actions"><a class="button primary" href="#work">${t.cta} ${arrow}</a><a class="text-link" href="#brief">${t.brief} <span aria-hidden="true">↓</span></a></div><p class="location">${t.place}</p></div><div class="hero-portrait"><div class="portrait-top"><span>ABK / PORTFOLIO</span><span>2026</span></div><img src="${base}portrait.png" alt="Abderrahman Kouki" width="688" height="1080"><div class="portrait-caption"><span>${t.caption}</span><span aria-hidden="true">↗</span></div></div></section>
-<div class="wrap"><div class="proof-strip">${t.proof.map(p=>`<div><strong>${p[0]}</strong><span>${p[1]}</span><small>${p[2]}</small></div>`).join('')}</div></div>
-<section class="section wrap" id="work"><div class="section-heading"><div><p class="eyebrow">${t.workTag}</p><h2>${t.workTitle}</h2></div><p>${t.workIntro}</p></div><div class="case-list">${t.cases.map((c,i)=>`<article class="case" id="${c.id}"><div class="case-visual visual-${i}"><div class="visual-top"><span>0${i+1}</span><span>${c.kind}</span></div>${i===1?'<div class="impact-number">−85<span>%</span></div>':i===2?'<div class="client-mark">K<span>/</span>S</div>':'<div class="data-mark">D<span>→</span>ML</div>'}<div class="pipeline">${c.steps.map((s,k)=>`<span><small>0${k+1}</small>${s}</span>`).join('')}</div><p class="visual-caption">${c.visual}</p></div><div class="case-copy"><div class="case-meta"><span>${c.name}</span><span>${c.date}</span></div><h3>${c.title}</h3><p>${c.summary}</p><div class="tags">${c.stack.map(s=>`<span>${s}</span>`).join('')}</div><details class="case-details"><summary>${t.read}<span aria-hidden="true">+</span></summary><div class="details-body"><h4>${t.context}</h4><p>${c.challenge}</p><h4>${t.contribution}</h4><ul>${c.items.map(s=>`<li>${s}</li>`).join('')}</ul><h4>${t.outcome}</h4><p>${c.result}</p></div></details></div></article>`).join('')}</div>
-<div class="lab-heading"><div><p class="eyebrow">${t.labTag}</p><h2>${t.labTitle}</h2></div><a class="text-link" href="https://github.com/r-kouki" target="_blank" rel="noopener noreferrer">${t.github} ${arrow}</a></div><div class="project-grid">${t.projects.map((p,i)=>`<article><span class="project-index">0${i+4}</span><h3>${p[0]}</h3><p>${p[2]}</p><span class="project-stack">${p[1]}</span></article>`).join('')}</div></section>
-<section class="experience-section" id="experience"><div class="wrap split"><div><p class="eyebrow">${t.expTag}</p><h2>${t.expTitle}</h2><p class="exp-note">${t.roles}</p></div><div class="timeline">${t.experience.map(e=>`<article><span class="date">${e[0]}</span><h3>${e[1]}</h3><strong>${e[2]}</strong><p>${e[3]}</p></article>`).join('')}</div></div></section>
-<section class="section wrap split about" id="about"><div><p class="eyebrow">${t.aboutTag}</p><h2>${t.aboutTitle}</h2><p class="about-intro">${t.aboutText}</p><div class="about-note"><h3>${t.languages}</h3><p>${t.langList}</p></div><div class="about-note"><h3>${t.certs}</h3><p>${t.certList}</p></div></div><div class="education"><h3 class="eyebrow">${t.education}</h3>${t.schools.map(s=>`<article><span class="date">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('')}</div></section>
-<section class="brief-section" id="brief"><div class="wrap split"><div><p class="eyebrow">${t.faqTag}</p><h2>${t.faqTitle}</h2><p>${t.faqIntro}</p></div><div class="faqs">${t.faqs.map(f=>`<details><summary>${f[0]}<span aria-hidden="true">+</span></summary><div><p>${f[1]}</p><a class="text-link" href="${f[2]}">${f[3]} ${arrow}</a></div></details>`).join('')}</div></div></section>
-<section class="contact wrap" id="contact"><p class="eyebrow">${t.endTag}</p><h2>${t.endTitle}</h2><p>${t.endText}</p><div class="actions"><a class="button primary" href="mailto:abderrahmen.kouki.software@gmail.com">${t.email} ${arrow}</a><a class="text-link" href="${base}${lang==='en'?'abderrahman-kouki-cv-en.pdf':'abderrahman-kouki-cv.pdf'}" download>${t.download} ${arrow}</a></div><a class="email-address" href="mailto:abderrahmen.kouki.software@gmail.com">abderrahmen.kouki.software@gmail.com</a></section></main>
-<footer><div class="wrap footer-inner"><div><strong>Abderrahman Kouki</strong><p>${t.footer}</p></div><div class="footer-links"><a href="https://www.linkedin.com/in/abderrahman-kouki" target="_blank" rel="noopener noreferrer">LinkedIn ${arrow}</a><a href="https://github.com/r-kouki" target="_blank" rel="noopener noreferrer">GitHub ${arrow}</a><a href="#top">${lang==='en'?'Back to top':'Haut de page'} ↑</a></div><span class="copyright">© 2026</span></div></footer></body></html>`}
-fs.mkdirSync('dist/en',{recursive:true});
-for(const lang of ['fr','en'])fs.writeFileSync(lang==='en'?'dist/en/index.html':'dist/index.html',page(lang));
-console.log('Built French and English portfolio pages.');
+import crypto from 'node:crypto';
+import { site, copy } from './content.mjs';
 
+const out = new URL('./dist/', import.meta.url);
+const hash = (file) => crypto.createHash('sha256').update(fs.readFileSync(new URL(file, out))).digest('hex').slice(0, 8);
+const versions = { css: hash('site.css'), js: hash('site.js') };
+const pageUrl = { fr: site.url, en: `${site.url}en/` };
+
+// Which raw batches and which version each training selection in the example comes from.
+const LOTS = ['A', 'B', 'C', 'D', 'E'];
+const SELECTIONS = [
+  { version: 1, lots: [0, 1] },
+  { version: 2, lots: [1, 2, 3] },
+  { version: 3, lots: [0, 2, 4] },
+];
+const DEFAULT_SELECTION = 1;
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// French spacing: no line break before : ; ? ! % or inside « ».
+const frenchSpaces = (html) => html.replace(/ ([:;?!%»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const joinLots = (t, lots) => {
+  const names = lots.map((i) => LOTS[i]);
+  return names.slice(0, -1).join(', ') + t.lineage.and + names.at(-1);
+};
+
+function lineage(t) {
+  const lotY = (i) => 48 + i * 56;
+  const versionY = (i) => 76 + i * 84;
+  const curve = (x1, y1, x2, y2) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+  const on = (i) => (i === DEFAULT_SELECTION ? ' class="on"' : '');
+  const paths = SELECTIONS.map((s, i) => `<g data-s="${i}"${on(i)}>${s.lots.map((l) => `<path pathLength="1" d="${curve(72, lotY(l), 158, versionY(i))}"/>`).join('')}<path pathLength="1" d="${curve(206, versionY(i), 292, versionY(i))}"/></g>`);
+  // The chosen path is drawn last so it sits on top.
+  paths.push(...paths.splice(DEFAULT_SELECTION, 1));
+  const used = SELECTIONS[DEFAULT_SELECTION].lots;
+  const node = (x, y, w, label, attrs) => `<g ${attrs}><rect x="${x}" y="${y - 17}" width="${w}" height="34" rx="6"/><text x="${x + w / 2}" y="${y + 5}">${label}</text></g>`;
+  const l = t.lineage;
+  const sentences = SELECTIONS.map((s, i) => l.sentence(i + 1, s.version, joinLots(t, s.lots)));
+  return `<figure class="lineage" id="lineage"><h4>${l.title}</h4>
+<p id="pick-hint">${l.hint}</p>
+<div class="pick" role="group" aria-labelledby="pick-hint">${SELECTIONS.map((_, i) => `<button type="button" data-pick="${i}" aria-pressed="${i === DEFAULT_SELECTION}" data-lots="${SELECTIONS[i].lots.join(' ')}" data-text="${esc(sentences[i])}">${l.button} ${i + 1}</button>`).join('')}</div>
+<svg viewBox="0 0 364 306" aria-hidden="true"><g class="edges">${paths.join('')}</g>${LOTS.map((n, i) => node(2, lotY(i), 70, `${l.lot} ${n}`, `class="node${used.includes(i) ? ' on' : ''}" data-lot="${i}"`)).join('')}${SELECTIONS.map((s, i) => node(158, versionY(i), 48, `v${s.version}`, `class="node${i === DEFAULT_SELECTION ? ' on' : ''}" data-s="${i}"`)).join('')}${SELECTIONS.map((_, i) => node(292, versionY(i), 70, `${l.columns[2].slice(0, 3)}. ${i + 1}`, `class="node${i === DEFAULT_SELECTION ? ' on' : ''}" data-s="${i}"`)).join('')}<g class="cols"><text x="37" y="16">${l.columns[0]}</text><text x="182" y="16">${l.columns[1]}</text><text x="327" y="16">${l.columns[2]}</text></g></svg>
+<p class="answer" aria-live="polite">${sentences[DEFAULT_SELECTION]}</p><figcaption>${l.note}</figcaption></figure>`;
+}
+
+const jobTitle = (c) => `<p class="who"><strong>${c.who}</strong> <span>${c.role}</span> <span>${c.when}</span></p><h3>${c.title}</h3>`;
+const jobHead = (c) => `${jobTitle(c)}<p>${c.text}</p>`;
+const tools = (t, list) => `<p class="tools"><span>${t.toolsLabel}</span> ${list}</p>`;
+const timeline = (rows) => `<ol>${rows.map(([when, what, where]) => `<li><span class="when">${when}</span><strong>${what}</strong><span>${where}</span></li>`).join('')}</ol>`;
+
+function structuredData(lang, t) {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: pageUrl[lang],
+    inLanguage: lang,
+    mainEntity: {
+      '@type': 'Person',
+      name: site.name,
+      alternateName: site.alternateName,
+      jobTitle: lang === 'fr' ? 'Ingénieur IA et MLOps' : 'AI and MLOps engineer',
+      description: t.description,
+      url: site.url,
+      image: `${site.url}assets/partage-${lang}.jpg`,
+      address: { '@type': 'PostalAddress', addressCountry: 'TN' },
+      sameAs: [site.linkedin, site.github],
+      alumniOf: t.schools.slice(0, 2).map(([, , school]) => ({ '@type': 'CollegeOrUniversity', name: school.split(',')[0] })),
+      knowsLanguage: ['fr', 'en', 'ar', 'de'],
+      knowsAbout: ['MLOps', 'Machine learning', 'Large language models', 'Retrieval-augmented generation', 'Python'],
+    },
+  }).replace(/</g, '\\u003c');
+}
+
+function page(lang) {
+  const t = copy[lang];
+  const base = lang === 'fr' ? '' : '../';
+  const other = lang === 'fr' ? 'en' : 'fr';
+  const otherHref = lang === 'fr' ? 'en/index.html' : '../index.html';
+  const share = `${site.url}assets/partage-${lang}.jpg`;
+  const d = t.debate;
+  const html = `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${t.title}</title>
+<meta name="description" content="${esc(t.description)}">
+<link rel="canonical" href="${pageUrl[lang]}">
+<link rel="alternate" hreflang="fr" href="${pageUrl.fr}">
+<link rel="alternate" hreflang="en" href="${pageUrl.en}">
+<link rel="alternate" hreflang="x-default" href="${pageUrl.en}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="${esc(t.title)}">
+<meta property="og:description" content="${esc(t.description)}">
+<meta property="og:url" content="${pageUrl[lang]}">
+<meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}">
+<meta property="og:image" content="${share}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(t.ogAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#124e9f">
+<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${base}assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${base}site.css?v=${versions.css}">
+<script type="application/ld+json">${structuredData(lang, t)}</script>
+<script defer src="${base}site.js?v=${versions.js}"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">${t.skip}</a>
+<div class="blue hero">
+<header class="wrap bar">
+<nav aria-label="${t.navLabel}">${t.nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav>
+<div class="bar-end"><a href="${otherHref}" lang="${other}" hreflang="${other}">${t.otherLang}</a><a href="${base}${site.cv[lang]}">${t.cv}</a></div>
+</header>
+<div class="wrap hero-grid">
+<div class="hero-text"><h1>${site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</h1>
+<p class="lede">${t.lede}</p>
+<p class="actions"><a class="button" href="mailto:${site.email}">${t.write}</a><a href="${site.linkedin}">LinkedIn</a><a href="${site.github}">GitHub</a></p></div>
+<img class="portrait" src="${base}assets/portrait.webp" srcset="${base}assets/portrait-s.webp 354w, ${base}assets/portrait.webp 572w" sizes="(max-width:760px) 270px, 440px" width="572" height="965" alt="${t.portraitAlt}" fetchpriority="high">
+</div>
+</div>
+<main id="main">
+<dl class="wrap facts">${t.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+
+<section class="wrap" id="work"><h2>${t.workTitle}</h2>
+<article class="job" id="anavid"><div class="job-text">${jobHead(t.anavid)}<ul>${t.anavid.items.map((i) => `<li>${i}</li>`).join('')}</ul>${tools(t, t.anavid.tools)}</div>${lineage(t)}</article>
+<article class="job flip" id="ds-informatique"><div class="job-text">${jobHead(t.ds)}${tools(t, t.ds.tools)}</div>
+<figure class="bars" id="bars"><h4>${t.ds.chartTitle}</h4><dl><div><dt>${t.ds.before}</dt><dd><i></i><b>100</b></dd></div><div class="after"><dt>${t.ds.after}</dt><dd><i></i><b>15</b></dd></div></dl><figcaption>${t.ds.chartNote}</figcaption></figure></article>
+<article class="job solo" id="kouki-software"><div class="job-text"><div>${jobTitle(t.ks)}</div><div><p>${t.ks.text}</p>${tools(t, t.ks.tools)}</div></div></article>
+</section>
+
+<section class="code" id="code"><div class="wrap"><h2>${t.codeTitle}</h2>
+<article class="debate"><figure><video src="${base}assets/debate.mp4" poster="${base}assets/debate.webp" width="900" height="594" muted loop playsinline controls preload="none" aria-label="${esc(d.videoLabel)}"></video><figcaption>${d.caption}</figcaption></figure>
+<div><h3>${d.title}</h3><p>${d.text}</p><p>${d.text2}</p>${tools(t, d.tools)}<p><a class="see" href="${d.url}" aria-label="${esc(t.see(d.title))}">${t.seeShort}</a></p></div></article>
+<ul class="projects">${t.projects.map((p) => `<li><h3>${p.name}</h3><p>${p.text}</p>${tools(t, p.tools)}${p.url ? `<p><a class="see" href="${p.url}" aria-label="${esc(t.see(p.name))}">${t.seeShort}</a></p>` : ''}</li>`).join('')}</ul>
+<p class="all"><a class="see" href="${site.github}?tab=repositories">${t.allCode}</a></p></div></section>
+
+<section class="wrap" id="experience"><h2>${t.pathTitle}</h2>
+<div class="path"><div><h3>${t.jobsTitle}</h3>${timeline(t.jobs)}</div><div><h3>${t.schoolsTitle}</h3>${timeline(t.schools)}</div></div>
+<div class="path"><div><h3>${t.certTitle}</h3><p>${t.certNote}</p><ul class="certs">${t.certificates.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div><div><h3>${t.alsoTitle}</h3><p>${t.also}</p></div></div></section>
+</main>
+<footer class="blue" id="contact"><div class="wrap"><h2>${t.endTitle}</h2>
+<p class="mail"><a href="mailto:${site.email}">${site.email}</a></p>
+<p class="actions"><a href="${site.linkedin}">LinkedIn</a><a href="${site.github}">GitHub</a><a href="${base}${site.cv[lang]}">${t.cv}</a><a href="#top">${t.top}</a></p></div></footer>
+</body>
+</html>
+`;
+  return lang === 'fr' ? frenchSpaces(html) : html;
+}
+
+fs.mkdirSync(new URL('en/', out), { recursive: true });
+fs.writeFileSync(new URL('index.html', out), page('fr'));
+fs.writeFileSync(new URL('en/index.html', out), page('en'));
+fs.writeFileSync(new URL('robots.txt', out), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
+const alternates = ['fr', 'en'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${pageUrl[l]}"/>`).join('');
+fs.writeFileSync(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${['fr', 'en'].map((l) => `<url><loc>${pageUrl[l]}</loc>${alternates}</url>`).join('\n')}\n</urlset>\n`);
+console.log('Built French and English portfolio pages.');
