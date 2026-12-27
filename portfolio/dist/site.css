@@ -1,5 +1,5 @@
 @font-face{font-family:Archivo;src:url(assets/archivo.woff2) format('woff2');font-weight:400 800;font-stretch:75% 100%;font-display:swap}
-:root{--blue:#124e9f;--ink:#0e1f3a;--soft:#4a5a75;--pale:#e8f0fb;--mid:#b4c6e0;color-scheme:light;font-family:Archivo,'Arial Narrow',Arial,sans-serif;scroll-padding-top:24px}
+:root{--blue:#124e9f;--ink:#0e1f3a;--soft:#4a5a75;--pale:#e8f0fb;--mid:#b4c6e0;--desk:#0b3573;--mark:#ffd84d;color-scheme:light;font-family:Archivo,'Arial Narrow',Arial,sans-serif;scroll-padding-top:24px}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:#fff;font-size:17px;line-height:1.55;overflow-wrap:break-word}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0;border:0}
@@ -24,17 +24,47 @@ h4{font-size:1.15rem;line-height:1.3;font-weight:700}
 .bar a{padding-block:10px;text-decoration:none;white-space:nowrap}
 .bar a:hover{text-decoration:underline}
 .bar-end a{text-decoration:underline;text-decoration-thickness:1px}
-.hero{overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
-.hero-text{padding-block:clamp(48px,7vw,104px);align-self:center}
-h1{font-size:clamp(3.6rem,10.4vw,8.6rem);white-space:nowrap;line-height:.86;letter-spacing:-.012em}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;visibility:hidden}
+.live .scene{visibility:visible}
+.live .portrait{opacity:0}
+.hero .bar,.hero-text,.desk-grid{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px clamp(24px,4vw,64px);align-items:end}
+.hero-text{padding-block:clamp(32px,4vw,64px);align-self:center}
+h1{font-size:clamp(3.4rem,8.6vw,7.4rem);white-space:nowrap;line-height:.86;letter-spacing:-.012em}
 h1 span{display:block}
-.lede{font-size:clamp(1.25rem,1.05rem + .8vw,1.65rem);line-height:1.4;max-width:31em;margin-top:clamp(24px,3vw,40px);text-wrap:pretty}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
+.lede{font-size:clamp(1.2rem,1.02rem + .75vw,1.55rem);line-height:1.4;max-width:29em;margin-top:clamp(18px,2.4vw,34px);text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:24px}
 .actions a{padding-block:10px}
 .actions .button{background:#fff;color:var(--blue);font-weight:700;padding:12px 26px;border-radius:6px;text-decoration:none}
 .actions .button:hover{background:var(--pale)}
-.portrait{width:auto;height:min(660px,52vw);margin-top:24px}
+.stage{display:flex;justify-content:center;padding-top:16px}
+.portrait{width:min(410px,30vw);height:min(500px,36.6vw);object-fit:cover;object-position:top}
+
+.desk{background:var(--desk);padding-block:26px 36px}
+.desk-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px clamp(24px,4vw,64px)}
+.run{grid-column:2;grid-row:1}
+.ask{grid-column:1;grid-row:1}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tabs button,.ask button{font:inherit;font-weight:700;color:#fff;background:var(--blue);border:0;border-radius:6px;padding:10px 4px;min-height:46px;cursor:pointer}
+.tabs button:hover,.ask button:hover{background:#1c63bf}
+.tabs button[aria-pressed=true]{background:var(--mark);color:var(--ink)}
+.spotted{margin-top:18px}
+mark{background:var(--mark);color:var(--ink);padding:.08em .3em;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.steps li{border-top:4px solid var(--mark);padding-top:8px;font-size:.97rem;line-height:1.35}
+.steps .todo{border-color:#4a70ad;color:#c4d4ec}
+.steps li{transition:border-color .3s,color .3s}
+.result{margin-top:14px;min-height:3.1em}
+.result strong{font-weight:600}
+.ask label{display:block;font-size:1.25rem;font-weight:700;line-height:1.3}
+.ask div{display:flex;gap:8px;margin-top:12px;max-width:34em}
+.ask input{font:inherit;flex:1;min-width:0;color:var(--ink);background:#fff;border:0;border-radius:6px;padding:10px 14px}
+.ask input::placeholder{color:var(--soft)}
+.ask button{padding-inline:20px}
+.miss:not(:empty){margin-top:12px;font-weight:600}
+.note{margin-top:12px;font-size:.94rem;color:#d3e0f3;max-width:38em}
+html:not(.js) .tabs,html:not(.js) .ask div,html:not(.js) .ask label{display:none}
 
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 40px;padding-block:44px}
 .facts dt{color:var(--soft);font-size:.94rem}
@@ -131,10 +161,20 @@ footer h2{margin-bottom:28px;max-width:16em}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.debate{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
 .bar nav,.bar-end{gap:0 18px}
-.hero-grid{grid-template-columns:minmax(0,1fr);gap:0}
-.hero-text{padding-block:32px 0}
+.hero-grid,.desk-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.hero-text{padding-block:16px 0}
 h1{font-size:min(16.2vw,7rem)}
-.portrait{height:auto;width:270px;margin:28px auto 0;aspect-ratio:572/640;object-fit:cover;object-position:top}
+.lede{margin-top:16px}
+.hero .actions{margin-top:12px;gap:4px 24px}
+.stage{padding-top:14px}
+.portrait{width:260px;height:310px}
+.desk{padding-block:20px 32px}
+.run,.ask{grid-column:1;grid-row:auto}
+.ask{margin-top:24px}
+.tabs{gap:6px}
+.tabs button{font-size:.97rem}
+.spotted{min-height:3.1em}
+.steps{min-height:5.1em}
 .job,.path,.projects,.building li{grid-template-columns:minmax(0,1fr)}
 .flip>.job-text{order:0}
 .solo .job-text{display:block;margin-inline:-20px;padding:44px 20px}
@@ -142,4 +182,4 @@ h1{font-size:min(16.2vw,7rem)}
 }
 @media(max-width:440px){.facts{grid-template-columns:minmax(0,1fr);gap:16px}.lineage,.bars{margin-inline:-20px;padding:28px 20px}.lineage button{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{.blue,.solo .job-text{background:none;color:var(--ink)}.blue a,.solo .who,.solo .tools,.solo .tools span,.solo .who strong{color:var(--ink)}.bar,video,.lineage .pick{display:none}}
+@media print{.scene,.tabs,.ask{display:none}.live .portrait{opacity:1}.blue,.desk,.solo .job-text{background:none;color:var(--ink)}.steps .todo{color:var(--ink)}.blue a,.solo .who,.solo .tools,.solo .tools span,.solo .who strong{color:var(--ink)}.bar,video,.lineage .pick{display:none}}

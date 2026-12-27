@@ -4,7 +4,7 @@ import { site, copy } from './content.mjs';
 
 const out = new URL('./dist/', import.meta.url);
 const hash = (file) => crypto.createHash('sha256').update(fs.readFileSync(new URL(file, out))).digest('hex').slice(0, 8);
-const versions = { css: hash('site.css'), js: hash('site.js') };
+const versions = { css: hash('site.css'), js: hash('site.js'), scene: hash('scene.js') };
 const pageUrl = { fr: site.url, en: `${site.url}en/` };
 
 // Which raw batches and which version each training selection in the example comes from.
@@ -41,6 +41,22 @@ function lineage(t) {
 <div class="pick" role="group" aria-labelledby="pick-hint">${SELECTIONS.map((_, i) => `<button type="button" data-pick="${i}" aria-pressed="${i === DEFAULT_SELECTION}" data-lots="${SELECTIONS[i].lots.join(' ')}" data-text="${esc(sentences[i])}">${l.button} ${i + 1}</button>`).join('')}</div>
 <svg viewBox="0 0 364 306" aria-hidden="true"><g class="edges">${paths.join('')}</g>${LOTS.map((n, i) => node(2, lotY(i), 70, `${l.lot} ${n}`, `class="node${used.includes(i) ? ' on' : ''}" data-lot="${i}"`)).join('')}${SELECTIONS.map((s, i) => node(158, versionY(i), 48, `v${s.version}`, `class="node${i === DEFAULT_SELECTION ? ' on' : ''}" data-s="${i}"`)).join('')}${SELECTIONS.map((_, i) => node(292, versionY(i), 70, `${l.columns[2].slice(0, 3)}. ${i + 1}`, `class="node${i === DEFAULT_SELECTION ? ' on' : ''}" data-s="${i}"`)).join('')}<g class="cols"><text x="37" y="16">${l.columns[0]}</text><text x="182" y="16">${l.columns[1]}</text><text x="327" y="16">${l.columns[2]}</text></g></svg>
 <p class="answer" aria-live="polite">${sentences[DEFAULT_SELECTION]}</p><figcaption>${l.note}</figcaption></figure>`;
+}
+
+// The desk under the opening scene. It works on its own: the 3D is loaded later, and only where it can run.
+function desk(t, base) {
+  const a = t.auto;
+  const first = a.tasks[0];
+  const data = JSON.stringify({ ...a, tasks: a.tasks, email: site.email }).replace(/</g, '\\u003c');
+  return `<div class="desk"><div class="wrap desk-grid">
+<div class="run"><div class="tabs" role="group" aria-label="${a.pick}">${a.tasks.map((k, i) => `<button type="button" aria-pressed="${i === 0}">${k.button}</button>`).join('')}</div>
+<p class="spotted">${a.spotted}${t === copy.fr ? ' :' : ':'} <mark>${first.name}</mark></p>
+<ol class="steps">${first.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+<p class="result" aria-live="polite"><strong>${first.result}</strong> <a href="${first.to}">${a.go}</a></p></div>
+<form class="ask"><label for="task">${a.ask}</label><div><input id="task" type="text" autocomplete="off" maxlength="120" placeholder="${esc(a.example)}"><button type="submit">${a.find}</button></div>
+<p class="miss" role="status"></p><p class="note">${a.note}</p></form>
+</div></div>
+<script type="application/json" id="tasks">${data}</script>`;
 }
 
 const jobTitle = (c) => `<p class="who"><strong>${c.who}</strong> <span>${c.role}</span> <span>${c.when}</span></p><h3>${c.title}</h3>`;
@@ -108,6 +124,7 @@ function page(lang) {
 <body id="top">
 <a class="skip" href="#main">${t.skip}</a>
 <div class="blue hero">
+<canvas class="scene" aria-hidden="true" data-scene="${base}scene.js?v=${versions.scene}"></canvas>
 <header class="wrap bar">
 <nav aria-label="${t.navLabel}">${t.nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav>
 <div class="bar-end"><a href="${otherHref}" lang="${other}" hreflang="${other}">${t.otherLang}</a><a href="${base}${site.cv[lang]}">${t.cv}</a></div>
@@ -116,8 +133,9 @@ function page(lang) {
 <div class="hero-text"><h1>${site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</h1>
 <p class="lede">${t.lede}</p>
 <p class="actions"><a class="button" href="mailto:${site.email}">${t.write}</a><a href="${site.linkedin}">LinkedIn</a><a href="${site.github}">GitHub</a></p></div>
-<img class="portrait" src="${base}assets/portrait.webp" srcset="${base}assets/portrait-s.webp 354w, ${base}assets/portrait.webp 572w" sizes="(max-width:760px) 270px, 440px" width="572" height="965" alt="${t.portraitAlt}" fetchpriority="high">
+<div class="stage"><img class="portrait" src="${base}assets/portrait.webp" srcset="${base}assets/portrait-s.webp 354w, ${base}assets/portrait.webp 572w" sizes="(max-width:760px) 260px, 420px" width="572" height="965" alt="${t.portraitAlt}" fetchpriority="high"></div>
 </div>
+${desk(t, base)}
 </div>
 <main id="main">
 <dl class="wrap facts">${t.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>

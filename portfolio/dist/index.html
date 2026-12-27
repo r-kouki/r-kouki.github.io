@@ -22,23 +22,33 @@
 <meta name="theme-color" content="#124e9f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=d89a8fcb">
+<link rel="stylesheet" href="site.css?v=ddf8cad6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://kouki-abderrahmen.tech/","inLanguage":"fr","mainEntity":{"@type":"Person","name":"Abderrahmen Kouki","jobTitle":"Ingénieur IA et MLOps","description":"Ingénieur IA et MLOps, Bac+5 en data science. Pipelines de données traçables, applications LLM et logiciels métier. Projets, code et CV.","url":"https://kouki-abderrahmen.tech/","image":"https://kouki-abderrahmen.tech/assets/partage-fr.jpg","address":{"@type":"PostalAddress","addressCountry":"TN"},"sameAs":["https://www.linkedin.com/in/abderrahman-kouki-101648335/","https://github.com/r-kouki"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"École Polytechnique de Sousse"},{"@type":"CollegeOrUniversity","name":"Université Paris Dauphine – PSL"}],"knowsLanguage":["fr","en","ar","de"],"knowsAbout":["MLOps","Machine learning","Large language models","Retrieval-augmented generation","Python"]}}</script>
-<script defer src="site.js?v=ff024e48"></script>
+<script defer src="site.js?v=c21879bf"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Aller au contenu</a>
 <div class="blue hero">
+<canvas class="scene" aria-hidden="true" data-scene="scene.js?v=0fd72c90"></canvas>
 <header class="wrap bar">
 <nav aria-label="Navigation principale"><a href="#work">Projets</a><a href="#code">Code</a><a href="#experience">Parcours</a><a href="#contact">Contact</a></nav>
 <div class="bar-end"><a href="en/index.html" lang="en" hreflang="en">English</a><a href="abderrahman-kouki-cv.pdf">CV en PDF</a></div>
 </header>
 <div class="wrap hero-grid">
 <div class="hero-text"><h1><span>Abderrahmen</span> <span>Kouki</span></h1>
-<p class="lede">Ingénieur IA et MLOps. Je construis des pipelines de données traçables, des applications LLM et les logiciels métier qui vont avec.</p>
+<p class="lede">Ingénieur IA et MLOps. Je repère les tâches répétitives, puis je construis les pipelines, les applications LLM et les logiciels qui les automatisent.</p>
 <p class="actions"><a class="button" href="mailto:abderrahmen.kouki.software@gmail.com">M’écrire</a><a href="https://www.linkedin.com/in/abderrahman-kouki-101648335/">LinkedIn</a><a href="https://github.com/r-kouki">GitHub</a></p></div>
-<img class="portrait" src="assets/portrait.webp" srcset="assets/portrait-s.webp 354w, assets/portrait.webp 572w" sizes="(max-width:760px) 270px, 440px" width="572" height="965" alt="Portrait d’Abderrahmen Kouki, bras croisés, chemise bleue et lunettes rondes" fetchpriority="high">
+<div class="stage"><img class="portrait" src="assets/portrait.webp" srcset="assets/portrait-s.webp 354w, assets/portrait.webp 572w" sizes="(max-width:760px) 260px, 420px" width="572" height="965" alt="Portrait d’Abderrahmen Kouki, bras croisés, chemise bleue et lunettes rondes" fetchpriority="high"></div>
 </div>
+<div class="desk"><div class="wrap desk-grid">
+<div class="run"><div class="tabs" role="group" aria-label="Choisissez une tâche à automatiser"><button type="button" aria-pressed="true">Paie</button><button type="button" aria-pressed="false">Rapports</button><button type="button" aria-pressed="false">Données</button><button type="button" aria-pressed="false">Factures</button></div>
+<p class="spotted">Tâche repérée : <mark>saisir les pointages pour la paie</mark></p>
+<ol class="steps"><li>Pointages de l’usine</li><li>Intégration automatique</li><li>Données prêtes pour la paie</li></ol>
+<p class="result" aria-live="polite"><strong>85 % de travail en moins sur la paie, chez DS Informatique.</strong> <a href="#ds-informatique">Voir ce projet</a></p></div>
+<form class="ask"><label for="task">Et vous, quelle tâche vous prend du temps ?</label><div><input id="task" type="text" autocomplete="off" maxlength="120" placeholder="Ex. : recopier des factures"><button type="submit">Repérer</button></div>
+<p class="miss" role="status"></p><p class="note">Démonstration scriptée : elle reconnaît des mots-clés dans votre navigateur, sans IA et sans rien envoyer. Les projets, eux, sont réels.</p></form>
+</div></div>
+<script type="application/json" id="tasks">{"pick":"Choisissez une tâche à automatiser","spotted":"Tâche repérée","go":"Voir ce projet","allDone":"Le bureau est rangé. Et le vôtre ?","ask":"Et vous, quelle tâche vous prend du temps ?","example":"Ex. : recopier des factures","find":"Repérer","miss":"Je n’ai pas encore d’exemple pour cette tâche.","missLink":"En parler par e-mail","subject":"Une tâche à automatiser","note":"Démonstration scriptée : elle reconnaît des mots-clés dans votre navigateur, sans IA et sans rien envoyer. Les projets, eux, sont réels.","sheets":["Pointages","Paie","Rapport","Résumé","Version 2","Facture","XML signé"],"tasks":[{"button":"Paie","name":"saisir les pointages pour la paie","steps":["Pointages de l’usine","Intégration automatique","Données prêtes pour la paie"],"result":"85 % de travail en moins sur la paie, chez DS Informatique.","to":"#ds-informatique","words":"paie salaire pointage pointeuse heures badge cnss bulletin employes"},{"button":"Rapports","name":"lire et résumer des rapports","steps":["Rapports et documents","Recherche par un système RAG","Résumé"],"result":"Développé pendant mon stage chez DS Informatique.","to":"#ds-informatique","words":"rapport document resume resumer lire lecture pdf texte recherche synthese"},{"button":"Données","name":"retrouver les données d’un modèle","steps":["Images en lots bruts","Versions suivies avec DVC","Sélection reproductible"],"result":"Chaque sélection d’entraînement peut être refaite, chez Anavid.","to":"#anavid","words":"donnee data dataset modele image entrainement version trace tableau photo"},{"button":"Factures","name":"envoyer des factures conformes","steps":["Facture","Signature XML","Envoi par DigiGo"],"result":"En cours chez Kouki Software, pour le système tunisien.","to":"#kouki-software-projects","words":"facture facturation tva fiscal impot comptab signature signer devis"}],"email":"abderrahmen.kouki.software@gmail.com"}</script>
 </div>
 <main id="main">
 <dl class="wrap facts"><div><dt>Postes recherchés</dt><dd>Ingénieur IA, MLOps, AI solutions ou full-stack</dd></div><div><dt>Lieu</dt><dd>Tunisie, prêt à m’installer en Europe</dd></div><div><dt>Diplôme</dt><dd>Ingénieur (Bac+5), spécialité data science et IA, mention Très bien</dd></div><div><dt>Langues</dt><dd>Français C1, anglais C1, arabe natif, allemand débutant</dd></div></dl>
